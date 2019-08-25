@@ -9,8 +9,8 @@
 5. icon选择：react-ionicon 2.1.6
 
 ### Day2
-组件封装-封装一个用于数据展示的组件，该组件提供删除和编辑方法。  
-``
+组件封装-封装一个用于数据展示的组件，该组件提供删除和编辑方法.  
+````
 import React from 'react';
 import Ionicon from 'react-ionicons';
 import PropTypes from 'prop-types';
@@ -52,4 +52,4 @@ PriceList.defaultProps = {
   onModifyItem: () => {}
 };
 export default PriceList;
-``
+````
