@@ -10,7 +10,8 @@
 
 ### Day2
 组件封装-封装一个用于数据展示的组件，该组件提供删除和编辑方法。  
-``import React from 'react';
+``
+import React from 'react';
 import Ionicon from 'react-ionicons';
 import PropTypes from 'prop-types';
 // 因为没涉及数据的state和生命周期，所以使用的是函数式组件
@@ -50,4 +51,5 @@ PriceList.defaultProps = {
   onDeleteItem: () => {},
   onModifyItem: () => {}
 };
-export default PriceList;``
+export default PriceList;
+``
