@@ -79,3 +79,106 @@ TotalPrice.defaultProps = {
 };
 export default TotalPrice;
 ````
+### Day4 . 
+简单月份选择组件的制作  
+* 下拉选择框+日期选择面板
+* 通过props传入两个年月
+* 组件内部维护状态
+* 通过回调函数传出日期
+````
+class MonthPicker extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      isShow: false,
+      selectedYear: this.props.year,
+      selectedMonth: this.props.month
+    };
+    this.togglePicker = this.togglePicker.bind(this);
+    this.selectYear = this.selectYear.bind(this);
+    this.selectMonth = this.selectMonth.bind(this);
+  }
+  togglePicker(e){
+    e.preventDefault();
+    this.setState({
+      isShow: !this.state.isShow
+    });
+  };
+  activeClass(current, val) {
+    return current === val ? 'dropdown-item active' : 'dropdown-item';
+  }
+  selectYear(e, year) {
+    e.preventDefault();
+    this.setState({
+      selectedYear: year
+    });
+  }
+  selectMonth(e, month) {
+    e.preventDefault();
+    this.setState({
+      selectedMonth: month,
+      isShow: false
+    });
+  }
+  componentDidMount() {
+    const dom = ReactDOM.findDOMNode(this);
+    document.addEventListener('click', (e) => {
+      // if (!dom.is(e.target) && dom.has(e.target).length === 0) {
+      //   alert('点击空白处');
+      // }
+    });
+    // dom.addEventListener('click', (e) => {
+    //   console.log(e);
+    // });
+  }
+  render() {
+    // let { year , month } = this.props;
+    let { isShow, selectedYear, selectedMonth} = this.state;
+    let monthRange = range(1 ,12);
+    let yearRange = range(-4, 8).map(item => {
+      return 2019 + item;
+    });
+    return (
+      <div className='dropdown month-picker-component'>
+        <button 
+          className="btn dropdown-toggle btn-primary" 
+          type='button'
+          onClick={this.togglePicker}
+          >
+          {`${selectedYear}-${padLeft(selectedMonth)}`}
+        </button>
+       <div className='d-flex m-3 text-center'>
+        <div className='col-6 border-right'>
+            {isShow && 
+              <div>
+                {yearRange.map((item, index) => {
+                    return <p key={index}>
+                      <a href='/' 
+                        className={this.activeClass(item, selectedYear)}
+                        onClick={(e) => {this.selectYear(e, item)}}
+                      >{padLeft(item)} 年</a>
+                    </p>
+                  })}
+              </div>
+            }
+          </div>
+          <div className='col-6'>
+            {isShow && 
+                <div>
+                  {monthRange.map((item, index) => {
+                    return <p key={index}>
+                      <a 
+                        href='/' 
+                        className={this.activeClass(item, selectedMonth)}
+                        onClick={(e) => {this.selectMonth(e, item)}}
+                        >{padLeft(item)} 月</a></p>
+                  })}
+                </div>
+              }
+          </div>
+       </div>
+      </div>
+    );
+  };
+};
+````
