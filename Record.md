@@ -182,3 +182,15 @@ class MonthPicker extends React.Component {
   };
 };
 ````
+### Day5 
+新建Home.js用于组合所有的组件，并对各个子组件做状态提升。  
+### Day6  
+组件测试： jest测试框架与Enzyme的使用。  
+1. 安装Enzyme的依赖
+2. 新建setupTests.js 用于关联create-react-app与jest  
+````
+// create-react-app 会自动检索该文件，并与jest关联
+import {configure} from 'enzyme';
+import Adapter from 'enzyme-adapter-react-16';
+configure({adapter: new Adapter()});
+````
