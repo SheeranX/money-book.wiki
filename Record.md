@@ -194,3 +194,49 @@ import {configure} from 'enzyme';
 import Adapter from 'enzyme-adapter-react-16';
 configure({adapter: new Adapter()});
 ````
+
+### Day6 
+新建PriceList的测试用例  
+1. 测试内容条目是否正确渲染  
+2. 测试icon是否正确渲染  
+3. 测试点击事件是否发生  
+Enzyme的api类似Jq，因此按jq的思路去写就行  
+````
+import React from 'react';
+import {shallow} from 'enzyme';
+import PriceList from '../PriceList';
+import {items} from '../../container/Home';
+import Ionicon from 'react-ionicons';
+const props = {
+  items: items,
+  onDeleteItem: jest.fn(), // 模拟点击事件
+  onModifyItem: jest.fn()
+};
+
+let wrapper;
+describe('test priceList component', () => {
+  // 可以等待异步动作完成再触发
+  beforeEach(() => {
+    wrapper = shallow(<PriceList {...props}/>);
+  });
+  // snapshot
+  it('should render the component to snapshots', () => {
+    expect(wrapper).toMatchSnapshot();
+  });
+  // 内容条目是否正确渲染
+  it('should render the right list items', () => {
+    expect(wrapper.find('.list-group-item').length).toEqual(props.items.length);
+  });
+  // 图标是否正确渲染
+  it('should render the right ionicon', () => {
+    let icon = wrapper.find('.list-group-item').first().find(Ionicon);
+    expect(icon.first().props().icon).toEqual(props.items[0].category['icon']);
+  });
+  // 事件是否正确触发
+  it('should trigger the right click event', () => {
+    const firstItem = wrapper.find('.list-group-item').first();
+    firstItem.find('.operate').find('p').first().simulate('click');
+    expect(props.onModifyItem).toHaveBeenCalledWith(props.items[0]);
+  });
+});
+````
