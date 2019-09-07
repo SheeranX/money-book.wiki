@@ -184,7 +184,7 @@ class MonthPicker extends React.Component {
 ````
 ### Day5 
 新建Home.js用于组合所有的组件，并对各个子组件做状态提升。  
-### Day6  
+### Day6    
 组件测试： jest测试框架与Enzyme的使用。  
 1. 安装Enzyme的依赖
 2. 新建setupTests.js 用于关联create-react-app与jest  
@@ -195,7 +195,7 @@ import Adapter from 'enzyme-adapter-react-16';
 configure({adapter: new Adapter()});
 ````
 
-### Day6 
+### Day7   
 新建PriceList的测试用例  
 1. 测试内容条目是否正确渲染  
 2. 测试icon是否正确渲染  
@@ -239,4 +239,30 @@ describe('test priceList component', () => {
     expect(props.onModifyItem).toHaveBeenCalledWith(props.items[0]);
   });
 });
+````
+### Day8  
+如何在react中使用ref组件？  
+这里以实现MonthPicker组件添加点击空白关闭下拉框为例。  
+首先，获取ref有两种方式：使用回调函数获取ref和官方提供的api React.createRef();  
+不同的是 React.createRef() 返回一个对象里面有个current字段包含当前dom节点，而回调函数直接返回dom节点  
+ref同样可以添加到组件上，但仅支持类组件  
+实例代码如下:   
+````
+// js 部分
+componentDidMount() {
+    document.addEventListener('click', this.handleClick);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('click');
+  }
+  handleClick = (e) => {
+    if (this.node.contains(e.target)) return
+    this.setState({
+      isShow: false
+    });
+  }
+// dom部分
+ <div className='dropdown month-picker-component' ref={(ref) => {this.node = ref}}>
+   .....
+ </div>
 ````
