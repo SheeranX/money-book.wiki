@@ -270,3 +270,53 @@ componentDidMount() {
 使用TDD的开发方式开发组件。  
 即测试驱动开发，是敏捷开发中的一项核心实践和技术，也是一种设计方法论。  
 首先需要创建测试用例，然后根据测试用例编写功能组件。这种开发方式有利于之后的项目测试与维护。但实际情况是，大多数公司并没有一个规范的软件开发流程，能给的开发时间又少，需求变更频繁，所以对于没有足够经验的开发来说，反而会加重工作负担，不利于项目的进行。代码部分与之前开发的大同小异，这里就不贴了。今天主要想介绍的就是TDD，TDD的优缺点以及TDD的开发方式
+### Day10  
+使用children重构TabView组件。  
+之前写过TabView组件用于选项卡的切换，但是因为把tab封装进了组件里，导致扩展性不强，这里用children重构了一下。  
+children即 this.props.children 它表示组件的所有子节点。React 提供一个工具方法 React.Children 来处理 this.props.children  我们可以用 React.Children.map 来遍历子节点，而不用担心 this.props.children 的数据类型是 undefined 还是 object  
+````
+import React from 'react';
+
+export class Tabs extends React.Component{
+  constructor(props){
+    super(props);
+    this.state = {
+      activeIndex: props.activeIndex
+    };
+  }
+  tabChange = (e, index) => {
+    e.preventDefault();
+    this.setState({
+      activeIndex: index
+    });
+    this.props.onTabChange(index);
+  }
+  render() {
+    let {children} = this.props;
+    let {activeIndex} = this.state;
+    return(
+    <div>
+      <ul className="nav nav-tabs">
+       {
+          React.Children.map(children, (item, index) => {
+            const activeClass = activeIndex === index ? 'nav-link active' : 'nav-link';
+            return (
+              <li className='nav-item'>
+                <a className={activeClass} href='#' onClick={(e) => {this.tabChange(e,index)}}>{item}</a>
+              </li>
+            )
+          })
+       }
+      </ul>
+    </div>);
+  }
+};
+
+export const Tab = ({children}) => {
+  return (
+    <React.Fragment>
+      {children}
+    </React.Fragment>
+  )
+};
+````
